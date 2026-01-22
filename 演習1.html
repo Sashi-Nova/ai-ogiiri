@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>演習1</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #ffe6e6;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            color: #000;
+        }
+        .slot-machine {
+            background-color: #d32f2f;
+            padding: 20px;
+            border-radius: 15px;
+            display: inline-block;
+            margin-top: 20px;
+        }
+        .reel-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            background-color: #333;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        .reel {
+            width: 100px;
+            height: 100px;
+            background-color: white;
+            border: 2px solid #000;
+            object-fit: contain;
+        }
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 10px;
+            border: 2px solid #000;
+            background-color: orange;
+        }
+        .stop-btn {
+            font-size: 18px;
+            padding: 5px 15px;
+            cursor: pointer;
+            color: #333;
+        }
+        .result-area {
+            background-color: antiquewhite;
+            min-height: 80px;
+            margin-top: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #000;
+        }
+        #result-text {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0;
+        }
+        #restart-btn {
+            font-size: 18px;
+            display: none;
+            cursor: pointer;
+            margin-top: 20px;
+            margin-left: 40%;
+            margin-right: 40%;
+        }
+    </style>
+</head>
+<body>
+    <div class="reel-machine">
+        <h1>スロットマシーン</h1>
+        <div class="reel-container">
+            <img id="reel0" class="reel" src="img-slotgame/img1.png">
+            <img id="reel1" class="reel" src="img-slotgame/img1.png">
+            <img id="reel2" class="reel" src="img-slotgame/img1.png">
+        </div>
+        <div class="button-container">
+            <button class="stop-btn" id="btn0" onclick="stop1(0)">stop</button>
+            <button class="stop-btn" id="btn1" onclick="stop2(1)">stop</button>
+            <button class="stop-btn" id="btn2" onclick="stop3(2)">stop</button>
+        </div>
+        <div class="result-area">
+            <p id="result-text"></p>
+        </div>
+        <div>
+            <button id="restart-btn" onclick="restart()">再スタート</button>
+        </div>
+    </div>
+    
+    <script>
+        const images=['img-slotgame/img1.png','img-slotgame/img2.png','img-slotgame/img3.png','img-slotgame/img4.png','img-slotgame/img5.png','img-slotgame/img6.png'];
+        let timer1 = null;
+        let timer2 = null;
+        let timer3 = null;
+        let count1 = 0;
+        let count2 = 0;
+        let count3 = 0;
+        let stopCount = 0;
+
+        function start1() {
+            timer1 = setInterval(function() {
+                count1++; 
+                if (count1 >= images.length) { count1 = 0; } 
+                document.getElementById("reel0").src = images[count1]; 
+            }, 100);
+        }
+        function start2() {
+            timer2 = setInterval(function() {
+                count2++;
+                if (count2 >= images.length) { count2 = 0; }
+                document.getElementById("reel1").src = images[count2]; 
+            }, 100);
+        }
+
+        function start3() {
+            timer3 = setInterval(function() {
+                count3++;
+                if (count3 >= images.length) { count3 = 1; }
+                document.getElementById("reel2").src = images[count3]; 
+            }, 100);
+        }
+        start1();
+        start2();
+        start3();
+
+        function stop1() {
+            clearInterval(timer1);
+            document.getElementById("btn0").disabled = true; 
+            stopCount++; 
+            checkIfFinished(); 
+        }
+
+        function stop2() {
+            clearInterval(timer2);
+            document.getElementById("btn1").disabled = true;
+            stopCount++;
+            checkIfFinished();
+        }
+
+        function stop3() {
+            clearInterval(timer3);
+            document.getElementById("btn2").disabled = true;
+            stopCount++;
+            checkIfFinished();
+        }
+
+        function checkIfFinished() {
+            if (stopCount === 3) {
+                if (count1 === count2 && count2 === count3) {
+            document.getElementById("result-text").innerText = "あたり！";
+        } else {
+            document.getElementById("result-text").innerText = "はずれ";
+        }
+        document.getElementById("restart-btn").style.display = "inline-block";
+    }
+}
+
+        function restart() {
+            stopCount = 0;
+            document.getElementById("result-text").innerText = "";
+            document.getElementById("restart-btn").style.display = "none";
+            document.getElementById("btn0").disabled = false;
+            document.getElementById("btn1").disabled = false;
+            document.getElementById("btn2").disabled = false;
+
+            start1();
+            start2();
+            start3();
+        }
+
+    </script>
+</body>
+</html>
